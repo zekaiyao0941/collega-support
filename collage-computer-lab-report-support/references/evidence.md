@@ -2,7 +2,7 @@
 
 ## 选用可用工具
 
-- 先在用户电脑打开可见的 Microsoft Edge，再让 WorkBuddy 用官方浏览器扩展接管本机标签页。用其他客户端时，选择其可用的本机电脑或浏览器工具。本人在 Edge 完成扫码。 [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
+- 先在用户电脑打开可见的 Microsoft Edge，再让 WorkBuddy 用官方浏览器扩展接管本机标签页。只采用这个官方接管入口。官方入口无法使用或授权失败时，转为请同学在本机 Edge 手动提供材料。本人在 Edge 完成扫码。 [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
 - 沿用已登录的 Edge 实例和会话。遇到预览卡住或工具超时，先回到原窗口或重新接管原标签页。客户端无法接管本机 Edge 时，请同学在原窗口手动提供材料。
 - PDF 预览失败时先试站点的独立预览或官方下载。如果仍读不到，向同学索取教师 PDF、清晰逐页截图或带明确编号的教师发布材料。讨论正文可以辅助匹配，回复时间只用来定位。缺少权威编号的题目标为待确认，先继续证据明确的题。
 - 密码、Cookie 和令牌留在本人浏览器。手动提供本人提交时，同时保留同一回复里的作者、楼层和时间。

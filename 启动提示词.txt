@@ -1,1 +1,1 @@
-请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.6/collage-computer-lab-report-support.zip 下载并解压学习通实验报告 Skill，然后用我电脑上的 Edge，按 SKILL.md 一步步帮我完成实验报告。
+请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.7/collage-computer-lab-report-support.zip 下载并解压学习通实验报告 Skill，然后用 WorkBuddy 官方入口接管我电脑上的 Edge，按 SKILL.md 查找暨南大学《计算机程序设计》实验课并帮我完成报告。
