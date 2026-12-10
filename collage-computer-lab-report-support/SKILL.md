@@ -1,5 +1,5 @@
 ---
-name: chaoxing-lab-reports
+name: collage-computer-lab-report-support
 description: 用学习通教师资料、本人真实讨论回复和官方模板生成计算机程序设计实验报告 Word 与 A4 打印 PDF。用于登录后核验本人提交、逐题对应、轻量实跑、排版和打印交付。
 ---
 

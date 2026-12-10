@@ -11,7 +11,6 @@ from tempfile import TemporaryDirectory
 try:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.image.image import Image
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt
@@ -136,37 +135,18 @@ def handwriting(doc, lines):
         p.paragraph_format.keep_with_next = index + 1 < lines
 
 
-def add_result(doc, result, manifest_dir):
+def add_result(doc, result):
     required_text(result, 'source')
-    if 'text' not in result and 'images' not in result:
-        raise ValueError('每题至少提供一项结果文字或经核实的截图')
-    if 'text' in result:
-        positions = result.get('tab_stops_cm', [])
-        if any(not 0 < width <= 13.5 for width in positions):
-            raise ValueError('结果的制表位置超出可用宽度')
-        for line in required_text(result, 'text').splitlines():
-            p = paragraph(doc, line)
-            p.paragraph_format.keep_together = True
-            for width in positions:
-                p.paragraph_format.tab_stops.add_tab_stop(Cm(width))
-    if 'images' not in result:
-        return
-    paths = result['images']
-    if not isinstance(paths, list) or not paths:
-        raise ValueError('找不到核实过的运行结果图片')
-    section = doc.sections[0]
-    available_cm = section.page_width.cm - section.left_margin.cm - section.right_margin.cm
-    for relative in paths:
-        path = (manifest_dir / relative).resolve()
-        if Path(relative).is_absolute() or not path.is_relative_to(manifest_dir):
-            raise ValueError('请把结果图片副本放在清单所在的临时目录内')
-        image = Image.from_file(str(path))
-        aspect = image.px_width / image.px_height
-        width = min(available_cm, 13.5, 16 * aspect)
-        p = paragraph(doc, '')
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.line_spacing = 1.0
-        p.runs[0].add_picture(str(path), width=Cm(width), height=Cm(width / aspect))
+    if 'images' in result:
+        raise ValueError('报告运行结果仅使用文字，请先从原图准确转录。')
+    positions = result.get('tab_stops_cm', [])
+    if any(not 0 < width <= 13.5 for width in positions):
+        raise ValueError('结果的制表位置超出可用宽度')
+    for line in required_text(result, 'text').splitlines():
+        p = paragraph(doc, line)
+        p.paragraph_format.keep_together = True
+        for width in positions:
+            p.paragraph_format.tab_stops.add_tab_stop(Cm(width))
 
 
 def build_reports(template, manifest, output):
@@ -216,7 +196,7 @@ def build_reports(template, manifest, output):
                 for line in required_text(task, 'code').splitlines():
                     paragraph(doc, line, spacing=12).paragraph_format.keep_together = True
                 heading(doc, '（3）运行结果', small=True)
-                add_result(doc, task['result'], manifest.parent)
+                add_result(doc, task['result'])
             summary = heading(doc, '三、实验总结')
             summary.paragraph_format.page_break_before = data.get('summary_new_page', True)
             handwriting(doc, lines['summary'])
