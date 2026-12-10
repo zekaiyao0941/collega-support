@@ -18,10 +18,10 @@
 Python 3.9 或更高版本且有 `python-docx` 时，可用 `scripts/build_reports.py` 生成五段落下划线表头模板的报告。脚本负责 Word，PDF 用当前客户端的本机工具导出。教师模板结构或班级版式不匹配时，请在 Word 或 WPS 里套用实际模板。来源已核实且满足学生要求的核对方式后方可传入 `--confirmed`。
 
 ```text
-python <技能目录>/scripts/build_reports.py --template <官方模板.docx> --manifest <临时清单.json> --output-dir <临时Word目录> --confirmed
+python <技能目录>/scripts/build_reports.py --manifest <临时清单.json> --output-dir <临时Word目录> --confirmed
 ```
 
-从当次资料生成清单。`code` 是实际印入报告的版本，`text` 使用核实的实际输入输出。脚本默认手写区行数为 8、8、14，可通过 `handwriting_lines` 调整。`summary_new_page` 控制总结分页。`continuation_header` 控制脚本生成标准附页页眉；模板已带页眉时设 `false` 保留原样。实验地点已从教师资料确认时，可传入 `location`。教师由脚本固定填写。以下只演示字段。
+脚本默认使用内置的[暨南大学 A4 空白报告模板](../assets/A4-lab-report.docx)。教师另发五段式指定模板时，可传入 `--template`。从当次资料生成清单。`code` 是实际印入报告的版本，`text` 使用核实的实际输入输出。脚本默认手写区行数为 8、8、14，可通过 `handwriting_lines` 调整。`summary_new_page` 控制总结分页。`continuation_header` 控制脚本生成标准附页页眉；模板已带页眉时设 `false` 保留原样。实验地点已从教师资料确认时，可传入 `location`。教师由脚本固定填写。以下只演示字段。
 
 ```json
 {

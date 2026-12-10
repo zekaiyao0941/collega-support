@@ -8,4 +8,4 @@
 
 如果助手无法下载或解压，请手动[下载 ZIP](https://github.com/zekaiyao0941/collega-support/releases/latest/download/chaoxing-lab-reports.zip)，用客户端的技能入口导入，或将解压后的整个目录添加到当前任务。可见浏览器可用时优先用 Edge，扫码由本人操作。 [WorkBuddy 技能导入](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 
-准备课程链接和老师发的空白 Word 模板。助手会先区分本次要交的题目和自己的提交。遇到提交版本、原图归属或改动范围不清楚时，助手会问你。验收后，每个实验只交付一份 Word 和一份同名 PDF。
+本 Skill 面向暨南大学学生，内置[暨南大学 A4 空白报告模板](chaoxing-lab-reports/assets/A4-lab-report.docx)。开局准备课程链接即可，教师另发指定模板时再提供。助手会先区分本次要交的题目和自己的提交。遇到提交版本、原图归属或改动范围不清楚时，助手会问你。验收后，每个实验只交付一份 Word 和一份同名 PDF。

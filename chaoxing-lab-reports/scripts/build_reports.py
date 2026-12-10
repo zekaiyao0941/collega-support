@@ -229,7 +229,7 @@ def build_reports(template, manifest, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--template', required=True, type=Path)
+    parser.add_argument('--template', type=Path, default=Path(__file__).resolve().parents[1] / 'assets' / 'A4-lab-report.docx')
     parser.add_argument('--manifest', required=True, type=Path)
     parser.add_argument('--output-dir', required=True, type=Path)
     parser.add_argument('--confirmed', action='store_true')
