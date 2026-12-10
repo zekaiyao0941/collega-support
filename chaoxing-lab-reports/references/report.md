@@ -17,6 +17,8 @@
 
 Python 3.9 或更高版本且有 `python-docx` 时，可用 `scripts/build_reports.py` 生成五段落下划线表头模板的报告。脚本负责 Word，PDF 用当前客户端的本机工具导出。教师模板结构或班级版式不匹配时，请在 Word 或 WPS 里套用实际模板。来源已核实且满足学生要求的核对方式后方可传入 `--confirmed`。
 
+运行脚本前，用同一个解释器检查 `python -c "import docx"`。若缺依赖或该客户端无法运行 Python，直接在 Word/WPS 中打开内置 A4 模板的副本，按本节套版并导出 PDF。手工套版同样要先核实材料归属，对有疑点的题目先询问。Word/WPS 也不可用时，说明具体限制并请同学切换到可编辑本机文件的客户端。
+
 ```text
 python <技能目录>/scripts/build_reports.py --manifest <临时清单.json> --output-dir <临时Word目录> --confirmed
 ```
