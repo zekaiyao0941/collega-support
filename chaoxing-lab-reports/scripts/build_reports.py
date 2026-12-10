@@ -63,11 +63,7 @@ def fill_header(doc, experiment):
         parts = re.fullmatch(r'(.+?)(\d+)(.*)', place)
         for index, value in enumerate(parts.groups() if parts else (place, '', ''), start=6):
             p2.runs[index].text = value
-    if 'teacher' in experiment:
-        teacher = required_text(experiment, 'teacher')
-        if len(teacher) > 2:
-            p3.runs[24].text = re.sub(r'\s*指导教师', '\n指导教师', p3.runs[24].text)
-        p3.runs[26].text = teacher
+    p3.runs[26].text = '潘萌'
     for index, width in BLANK_FIELDS.items():
         run = p3.runs[index]
         if not run.text.isspace():
