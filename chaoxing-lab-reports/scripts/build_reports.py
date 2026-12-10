@@ -4,11 +4,8 @@ import argparse
 import json
 import re
 import shutil
-from datetime import date
-from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -24,8 +21,10 @@ LABELS = (
     {0: '学生姓名', 2: '学号', 4: '学院', 6: '系', 8: '专业', 10: '实验时间',
      12: '年', 14: '月', 16: '日', 18: '午～', 20: '月', 22: '日', 24: '午指导教师'},
 )
-SLOTS = ({6}, {2, 6, 7, 8}, {1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 26})
-LINES = {'knowledge': 10, 'flowchart': 12, 'summary': 12}
+SLOTS = ({6}, {2, 6, 7, 8, 12}, {1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 26})
+LINES = {'knowledge': 8, 'flowchart': 8, 'summary': 14}
+BLANK_FIELDS = {1: 6, 3: 11, 5: 11, 7: 8, 9: 12, 11: 5, 13: 2,
+                15: 2, 17: 2, 19: 2, 21: 2, 23: 2}
 
 
 def required_text(fields, key):
@@ -51,39 +50,61 @@ def validate_template(doc):
             raise ValueError('模板字段的下划线与脚本不匹配')
 
 
-def fill_header(doc, student, experiment):
+def fill_header(doc, experiment):
     validate_template(doc)
     p1, p2, p3 = doc.paragraphs[1:4]
     name = required_text(experiment, 'name')
     p1.runs[6].text = f'{name}   '
     p2.runs[2].text = required_text(experiment, 'id')
-    place = required_text(student, 'location')
-    parts = re.fullmatch(r'(.+?)(\d+)(.*)', place)
-    for index, value in enumerate(parts.groups() if parts else (place, '', ''), start=6):
-        p2.runs[index].text = value
+    if not p2.runs[12].text.isspace():
+        p2.runs[12].text = ' ' * 8
+    if 'location' in experiment:
+        place = required_text(experiment, 'location')
+        parts = re.fullmatch(r'(.+?)(\d+)(.*)', place)
+        for index, value in enumerate(parts.groups() if parts else (place, '', ''), start=6):
+            p2.runs[index].text = value
+    if 'teacher' in experiment:
+        teacher = required_text(experiment, 'teacher')
+        if len(teacher) > 2:
+            p3.runs[24].text = re.sub(r'\s*指导教师', '\n指导教师', p3.runs[24].text)
+        p3.runs[26].text = teacher
+    for index, width in BLANK_FIELDS.items():
+        run = p3.runs[index]
+        if not run.text.isspace():
+            run.text = ' ' * width
 
-    timing = experiment['date']
-    year = required_text(timing, 'year')
-    periods = {'上': 0, '下': 1}
-    order = []
-    for endpoint in ('start', 'end'):
-        day = date(int(year), int(timing[f'{endpoint}_month']), int(timing[f'{endpoint}_day']))
-        order.append((day, periods[timing[f'{endpoint}_period']]))
-    if order[0] > order[1]:
-        raise ValueError('实验结束时间早于开始时间')
 
-    personal = ('name', 'student_id', 'college', 'department', 'major')
-    dates = ('year', 'start_month', 'start_day', 'start_period', 'end_month', 'end_day', 'end_period')
-    for index, field in zip((1, 3, 5, 7, 9), personal):
-        value = required_text(student, field).strip()
-        suffix = '\n' if index in (5, 9) else ''
-        p3.runs[index].text = f' {value} {suffix}'
-    for index, field in zip((11, 13, 15, 17, 19, 21, 23), dates):
-        p3.runs[index].text = '\u200a' + required_text(timing, field).strip() + '\u200a'
-    teacher = required_text(student, 'teacher').strip()
-    if len(teacher) > 2:
-        p3.runs[24].text = re.sub(r'\s*指导教师', '\n指导教师', p3.runs[24].text)
-    p3.runs[26].text = teacher
+def set_font(run, font, size):
+    run.font.name = font
+    run.font.size = Pt(size)
+    fonts = run._r.get_or_add_rPr().rFonts
+    for name in ('eastAsia', 'ascii', 'hAnsi'):
+        fonts.set(qn(f'w:{name}'), font)
+
+
+def add_continuation_header(doc):
+    section = doc.sections[0]
+    standard = '暨南大学本科实验报告专用纸'
+    if doc.paragraphs[0].text.strip() != standard:
+        raise ValueError('请按教师模板设置附页页眉，或关闭脚本的标准附页页眉')
+    section.different_first_page_header_footer = True
+    header = section.header
+    if any(p.text.strip() for p in section.first_page_header.paragraphs):
+        raise ValueError('模板已有首页页眉，请用 Word 或 WPS 保留原样')
+    if any(p.text.strip() for p in header.paragraphs):
+        raise ValueError('模板已有附页页眉，请关闭脚本的标准附页页眉以保留它')
+    p = header.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title = p.add_run(standard)
+    title.bold = True
+    set_font(title, '楷体_GB2312', 26)
+    set_font(p.add_run('(附页)'), '楷体_GB2312', 15)
+    borders = OxmlElement('w:pBdr')
+    line = OxmlElement('w:bottom')
+    for key, value in {'val': 'single', 'sz': '6', 'space': '4', 'color': '000000'}.items():
+        line.set(qn(f'w:{key}'), value)
+    borders.append(line)
+    p._p.get_or_add_pPr().insert_element_before(borders, 'w:jc')
 
 
 def paragraph(doc, text, size=10.5, font='SimSun', spacing=14):
@@ -96,20 +117,17 @@ def paragraph(doc, text, size=10.5, font='SimSun', spacing=14):
     grid = OxmlElement('w:snapToGrid')
     grid.set(qn('w:val'), '0')
     p._p.get_or_add_pPr().insert_element_before(grid, 'w:spacing')
-    run = p.add_run(text)
-    run.font.name = font
-    run.font.size = Pt(size)
-    fonts = run._r.get_or_add_rPr().rFonts
-    for name in ('eastAsia', 'ascii', 'hAnsi'):
-        fonts.set(qn(f'w:{name}'), font)
+    set_font(p.add_run(text), font, size)
     return p
 
 
-def heading(doc, value):
-    p = paragraph(doc, value, size=14, font='SimHei', spacing=19)
+def heading(doc, value, *, small=False):
+    p = (paragraph(doc, value, spacing=15) if small
+         else paragraph(doc, value, size=14, font='SimHei', spacing=19))
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(5)
     p.paragraph_format.space_after = Pt(2)
+    return p
 
 
 def handwriting(doc, lines):
@@ -123,13 +141,14 @@ def add_result(doc, result, manifest_dir):
     if ('text' in result) == ('images' in result):
         raise ValueError('每题的运行结果只能选文字或图片其中一种')
     if 'text' in result:
-        p = paragraph(doc, required_text(result, 'text'))
         positions = result.get('tab_stops_cm', [])
-        for width in positions:
-            if not 0 < width <= 13.5:
-                raise ValueError('结果的制表位置超出可用宽度')
-            p.paragraph_format.tab_stops.add_tab_stop(Cm(width))
-        p.paragraph_format.keep_together = True
+        if any(not 0 < width <= 13.5 for width in positions):
+            raise ValueError('结果的制表位置超出可用宽度')
+        for line in required_text(result, 'text').splitlines():
+            p = paragraph(doc, line)
+            p.paragraph_format.keep_together = True
+            for width in positions:
+                p.paragraph_format.tab_stops.add_tab_stop(Cm(width))
         return
 
     paths = result['images']
@@ -148,26 +167,6 @@ def add_result(doc, result, manifest_dir):
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.line_spacing = 1.0
         p.runs[0].add_picture(str(path), width=Cm(width), height=Cm(width / aspect))
-
-
-def save_report(doc, template, destination):
-    # Keep each template part as provided, except for the edited body and any image additions.
-    generated = BytesIO()
-    replacements = {'word/document.xml': doc.part.blob}
-    if doc.inline_shapes:
-        doc.save(generated)
-        with ZipFile(generated) as package:
-            for path in package.namelist():
-                if path.startswith('word/media/') or path in (
-                    '[Content_Types].xml', 'word/_rels/document.xml.rels',
-                ):
-                    replacements[path] = package.read(path)
-    with ZipFile(template) as original, ZipFile(destination, 'w') as result:
-        for part in original.infolist():
-            content = replacements.pop(part.filename) if part.filename in replacements else original.read(part)
-            result.writestr(part, content)
-        for path, content in replacements.items():
-            result.writestr(path, content)
 
 
 def build_reports(template, manifest, output):
@@ -196,7 +195,9 @@ def build_reports(template, manifest, output):
             if not isinstance(tasks, list) or not tasks:
                 raise ValueError(f'实验 {number} 缺少已核实的题目')
             doc = Document(template)
-            fill_header(doc, data['student'], experiment)
+            fill_header(doc, experiment)
+            if data.get('continuation_header', True):
+                add_continuation_header(doc)
             heading(doc, '一、基本知识')
             handwriting(doc, lines['knowledge'])
             heading(doc, '二、实验内容')
@@ -206,20 +207,21 @@ def build_reports(template, manifest, output):
                 if type(index) is not int or index < 1 or index in seen:
                     raise ValueError(f'实验 {number} 有无效或重复的题号')
                 seen.add(index)
-                heading(doc, f'实验题目 {index}　{required_text(task, "title")}')
+                heading(doc, f'实验题目{index}')
                 prompt = paragraph(doc, required_text(task, 'requirements'), spacing=15)
                 prompt.paragraph_format.keep_with_next = True
-                heading(doc, '（1）实验框架或流程图')
+                heading(doc, '（1）实验框架或流程图', small=True)
                 handwriting(doc, lines['flowchart'])
-                heading(doc, '（2）程序')
-                listing = paragraph(doc, required_text(task, 'code'), spacing=12)
-                listing.paragraph_format.keep_together = True
-                heading(doc, '（3）运行结果')
+                heading(doc, '（2）程序', small=True)
+                for line in required_text(task, 'code').splitlines():
+                    paragraph(doc, line, spacing=12).paragraph_format.keep_together = True
+                heading(doc, '（3）运行结果', small=True)
                 add_result(doc, task['result'], manifest.parent)
-            heading(doc, '三、实验总结')
+            summary = heading(doc, '三、实验总结')
+            summary.paragraph_format.page_break_before = data.get('summary_new_page', True)
             handwriting(doc, lines['summary'])
             path = Path(temporary) / filename
-            save_report(doc, template, path)
+            doc.save(path)
             staged.append(path)
         output.mkdir(exist_ok=True)
         for path in staged:
@@ -237,7 +239,7 @@ if __name__ == '__main__':
     parser.add_argument('--confirmed', action='store_true')
     args = parser.parse_args()
     if not args.confirmed:
-        parser.error('先核实资料和回复来源，并取得学生确认或明确免核对的指示')
+        parser.error('先核实资料和本人回复来源；存在疑点时取得学生确认')
     try:
         build_reports(args.template.resolve(), args.manifest.resolve(), args.output_dir.resolve())
     except (OSError, KeyError, TypeError, ValueError) as error:

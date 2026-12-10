@@ -1,17 +1,11 @@
-# collega-computer-lab-report-support
+# collega support
 
-把学习通《计算机程序设计》的教师资料、自己的讨论回复和官方 A4 模板整理成 Word 和打印 PDF。面向使用 Windows、Edge、WorkBuddy 或豆包工作桌面版的同学。开始时把信息填在对话里即可。
-主要面对暨南大学学生。
+给使用学习通《计算机程序设计》课程的同学。助手按教师资料和本人真实提交生成 Word 和 A4 打印 PDF。个人信息和实验时间留空，拿到报告后可以手填。
 
-## 开始使用
+复制下面一句话到 WorkBuddy、豆包工作或其他能够读文件的桌面助手。
 
-1. 复制 [启动提示词](启动提示词.txt) 到新任务。支持下载网页文件的助手可以直接获取 [技能包 ZIP](https://github.com/zekaiyao0941/collega-support/releases/latest/download/chaoxing-lab-reports.zip)。
-2. 如需手动导入，WorkBuddy 在「专家·技能·连接器」的技能页先点「添加技能」，再点「上传技能」并选择 ZIP。使用本机 Edge 时，在浏览器操控设置按客户端提示配置官方扩展。 [WorkBuddy 技能导入](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
-3. 豆包工作使用独立 PC 版，在「技能·连接器·伙伴」尝试导入下载的本地技能包。如果客户端此处只接受单独技能文件，可以解压 ZIP，把技能目录和配套文件添加到工作任务中阅读。 [豆包工作官方说明](https://www.feishu.cn/content/article/7677519271848610746)
-4. 回答助手的问题并附上老师给的空白 Word。扫码时在学习通官方页面操作。逐题核对完成后，助手会在本机生成 Word 和 PDF，打开成果文件夹。
+> 请从 https://github.com/zekaiyao0941/collega-support/releases/latest/download/chaoxing-lab-reports.zip 下载并解压学习通实验报告 Skill，再按 SKILL.md 一步步帮我完成实验报告。
 
-如果客户端只能读取文件，将解压目录添加到当前任务，或一起附上 `SKILL.md` 和 `references/` 的两个文件。浏览器工具不可用时，在 Edge 手动提供本人回复的同屏证据和老师资料。GitHub 在当前网络打不开时，可向同学拿同一个 ZIP 后用本地导入。
+如果助手无法下载或解压，请手动[下载 ZIP](https://github.com/zekaiyao0941/collega-support/releases/latest/download/chaoxing-lab-reports.zip)，用客户端的技能入口导入，或将解压后的整个目录添加到当前任务。可见浏览器可用时优先用 Edge，扫码由本人操作。 [WorkBuddy 技能导入](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 
-## 包里有什么
-
-技能入口、客户端与证据说明、报告排版与收尾说明，以及适用于五段下划线模板的可选 Word 脚本。学生的姓名、学号、课程网址、截图、模板和报告只用于本人的本地任务。验收后专用成果文件夹只留 Word 和 PDF。
+准备课程链接和老师发的空白 Word 模板。助手会先区分本次要交的题目和自己的提交。遇到提交版本、原图归属或改动范围不清楚时，助手会问你。验收后，每个实验只交付一份 Word 和一份同名 PDF。
