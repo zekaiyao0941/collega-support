@@ -4,15 +4,19 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.image.image import Image
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+try:
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.image.image import Image
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Cm, Pt
+except ImportError:
+    sys.exit('当前 Python 无法加载 python-docx。请用 Word/WPS 打开内置 A4 模板 assets/A4-lab-report.docx 的副本套版，先核验本人提交，再导出 Word 和 PDF。')
 
 
 LABELS = (
@@ -134,8 +138,8 @@ def handwriting(doc, lines):
 
 def add_result(doc, result, manifest_dir):
     required_text(result, 'source')
-    if ('text' in result) == ('images' in result):
-        raise ValueError('每题的运行结果只能选文字或图片其中一种')
+    if 'text' not in result and 'images' not in result:
+        raise ValueError('每题至少提供一项结果文字或经核实的截图')
     if 'text' in result:
         positions = result.get('tab_stops_cm', [])
         if any(not 0 < width <= 13.5 for width in positions):
@@ -145,8 +149,8 @@ def add_result(doc, result, manifest_dir):
             p.paragraph_format.keep_together = True
             for width in positions:
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(width))
+    if 'images' not in result:
         return
-
     paths = result['images']
     if not isinstance(paths, list) or not paths:
         raise ValueError('找不到核实过的运行结果图片')

@@ -1,1 +1,1 @@
-请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.4/chaoxing-lab-reports.zip 下载并解压学习通实验报告 Skill，然后用我电脑上的 Edge，按 SKILL.md 一步步帮我完成实验报告。
+请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.5/chaoxing-lab-reports.zip 下载并解压学习通实验报告 Skill，然后用我电脑上的 Edge，按 SKILL.md 一步步帮我完成实验报告。
