@@ -2,10 +2,10 @@
 
 ## 选用可用工具
 
-- WorkBuddy 桌面版优先使用自己的浏览器操控工具。若要接管本机 Edge，在客户端的浏览器操控设置中使用官方扩展并取得标签页授权。内置浏览器也能打开可见的登录页。具体入口以客户端为准。 [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
-- 豆包工作优先选独立 PC 客户端。检查任务能否读写本机文件、调用浏览器或电脑操作。使用虚拟桌面时，确认学生能在受控窗口扫码，且文件能保存回本机。本机浏览器可授权时优先选 Edge。 [豆包工作官方说明](https://www.feishu.cn/content/article/7677519271848610746)
-- 如果原生工具可以看到本人登录后的课程和附件，直接用原生工具即可。仅当客户端允许本地命令、用户希望用 Edge 且自动化确有需要时，才走 Playwright 的可见 `msedge` 通道，使用任务专用浏览器配置并让本人扫码。 [Playwright 浏览器通道](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge)
-- 客户端无法操作已登录页面时，请学生在 Edge 手动打开资料和本人回复，提供课程允许保存的原文、逐页预览或原图，以及显示作者、时间、楼层的同一回复截图。先补齐缺失证据。密码、二维码内容、Cookie 和令牌留在本人浏览器。
+- 先在用户电脑打开可见的 Microsoft Edge，再让 WorkBuddy 用官方浏览器扩展接管本机标签页。用其他客户端时，选择其可用的本机电脑或浏览器工具。本人在 Edge 完成扫码。 [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
+- 沿用已登录的 Edge 实例和会话。遇到预览卡住或工具超时，先回到原窗口或重新接管原标签页。客户端无法接管本机 Edge 时，请同学在原窗口手动提供材料。
+- PDF 预览失败时先试站点的独立预览或官方下载。如果仍读不到，向同学索取教师 PDF、清晰逐页截图或带明确编号的教师发布材料。讨论正文可以辅助匹配，回复时间只用来定位。缺少权威编号的题目标为待确认，先继续证据明确的题。
+- 密码、Cookie 和令牌留在本人浏览器。手动提供本人提交时，同时保留同一回复里的作者、楼层和时间。
 
 ## 等待与归属核对
 
