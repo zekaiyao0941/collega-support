@@ -15,7 +15,7 @@ try:
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt
 except ImportError:
-    sys.exit('当前 Python 无法加载 python-docx。请用 Word/WPS 打开内置 A4 模板 assets/A4-lab-report.docx 的副本套版，先核验本人提交，再导出 Word 和 PDF。')
+    sys.exit('当前 Python 无法加载 python-docx。请用 Word/WPS 打开内置 A4 模板 assets/A4-lab-report.docx 的副本套版，先核验本人提交，再保存为 Word（.docx）。')
 
 
 LABELS = (

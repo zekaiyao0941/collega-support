@@ -2,11 +2,17 @@
 
 ## 选用可用工具
 
-- 先检查客户端能否运行本机 Python 及 Playwright。优先用已安装的 Playwright；环境允许安装时，可在任务专用虚拟环境执行 `python -m pip install playwright`。使用已安装的 Edge，避免另外安装 Chromium 或扩展。
-- 用 Python Playwright 的 `pw.chromium.launch_persistent_context(str(profile), channel="msedge", headless=False)` 启动本机 Edge。profile 是本次专用目录，勿用同学平时 Edge 的配置目录。打开学习通官方页面，请本人在该窗口扫码。保持浏览器进程与上下文存活，等待同学完成登录后继续定位课程、预览和读回复。
+- 检查客户端能否使用已有的本机 Python 和 Playwright。已安装且可调用才启动。缺少依赖或启动失败立即走下一条可用路径。采集流程跳过 Python 包、新浏览器和扩展的安装。
+- 用 Python Playwright 的 `pw.chromium.launch_persistent_context(str(profile), channel="msedge", headless=False, no_viewport=True, args=["--start-maximized"])` 启动本机 Edge。profile 是本次专用目录，勿用同学平时 Edge 的配置目录。打开学习通官方页面，请本人在该窗口扫码。保持浏览器进程与上下文存活，等待同学完成登录后继续定位课程、预览和读回复。
 - Playwright 不可用时，优先复用已连接的 WorkBuddy 官方 Edge 接管。也无法接管时，请同学在本机 Edge 手动提供教师资料及本人回复证据。 [WorkBuddy 浏览器操控](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)
 - PDF 预览失败时先试站点的独立预览或官方下载。如果仍读不到，向同学索取教师 PDF、清晰逐页截图或带明确编号的教师发布材料。讨论正文可以辅助匹配，回复时间只用来定位。缺少权威编号的题目标为待确认，先继续证据明确的题。
 - 密码、Cookie 和令牌留在本人浏览器。手动提供本人提交时，同时保留同一回复里的作者、楼层和时间。
+
+## 窗口与滚动
+
+- 检查资料正文、回复列表、原图和操作控件是否可读。专用 Edge 新窗口可最大化或调整大小。复用原有窗口时，先用页面滚动、站点独立预览或适应页宽。仍被遮挡就请同学把 Edge 切到前台或最大化，随后在原会话继续。
+- 分别定位网页、资料预览和回复列表的滚动容器。逐段滚动并保留少量重叠，待懒加载稳定再继续。资料核对页码和末页；列表检查是否到底、是否还有下一页或「加载更多」。无法到达终点时记录缺失页码或条目范围。
+- 先从教师文件正文确定报告范围，再去「我的回复」匹配。仅能看到文件名或缩略图时继续打开正文；失败则及时指出具体文件并请同学补原件或逐页截图。缺少题号或本人提交的项目标为待确认，先完成证据齐全的题。
 
 ## 等待与归属核对
 

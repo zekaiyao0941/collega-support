@@ -1,1 +1,1 @@
-请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.8/collage-computer-lab-report-support.zip 下载并解压学习通实验报告 Skill，然后优先用 Playwright 打开我电脑上的 Edge，按 SKILL.md 查找暨南大学《计算机程序设计》实验课并帮我完成报告。
+请从 https://github.com/zekaiyao0941/collega-support/releases/download/v1.1.9/collage-computer-lab-report-support.zip 下载并解压学习通实验报告 Skill，然后按 SKILL.md 用电脑上已有的浏览器工具查找暨南大学《计算机程序设计》实验课，先读教师资料，再生成 Word 报告。
